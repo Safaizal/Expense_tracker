@@ -1,47 +1,28 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
-</script>
-
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
+  <HeaderPage />
 
-  <main>
-    <TheWelcome />
-  </main>
+  <div class="container">
+    <BalancePage />
+    <IncomePage />
+    <TransactionPage />
+    <AddTransaction />
+  </div>
+
 </template>
 
-<style scoped>
-header {
-  line-height: 1.5;
-}
+<script>
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
+import HeaderPage from './components/HeaderPage.vue'
+import BalancePage from './components/BalancePage.vue'
+import IncomePage from './components/IncomePage.vue'
+import TransactionPage from './components/TransactionPage.vue'
+import AddTransaction from './components/AddTransaction.vue'
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
+export default {
+  components : {
+    HeaderPage, BalancePage, IncomePage, TransactionPage, AddTransaction
   }
 }
-</style>
+
+</script>
