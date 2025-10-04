@@ -4,3 +4,59 @@ after that deleting the unwanted files for this project.
 
 creating the components seperatly for a page and importing those to app.vue since i am learning the vue, i am just getting the css from video
 after some time we can change
+
+In vue we have condition statement 
+We use the :class We bind the class and use the expression
+
+:class = "item.amount < 0 ? 'minus' : 'plus'"
+Like this
+
+we can simply the options api where using the data ()  in page in options api and 
+
+  data () {
+    return {
+      transactions : [
+        {id : 1, text : "A", amount : 9000},
+        {id : 2, text : "B", amount : -4000},
+        {id : 3, text : "C", amount : 7000},
+        {id : 4, text : "D", amount : -6000}
+      ]
+    }
+  }
+
+like this, we can simplify that into 
+
+  setup () {
+    const transactions = [
+        {id : 1, text : "A", amount : 9000},
+        {id : 2, text : "B", amount : -4000},
+        {id : 3, text : "C", amount : 7000},
+        {id : 4, text : "D", amount : -6000},
+      ]
+    
+    return {
+      transactions
+    }
+  }
+
+this..
+
+and we can simplify even more, 
+
+simply put setup inside the script tag
+
+<script setup>
+const transactions = [
+  { id: 1, text: "A", amount: 9000 },
+  { id: 2, text: "B", amount: -4000 },
+  { id: 3, text: "C", amount: 7000 },
+  { id: 4, text: "D", amount: -6000 },
+]
+</script>
+
+like this it's really cool.
+
+and this is also works for the components we don't need to give components to display it. we can just put setup in script tag
+
+to make the transactions reactive, which means whenever we change the values inside it we need to the see the change.
+to do that we need function called ref
