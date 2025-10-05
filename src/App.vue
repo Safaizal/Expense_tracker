@@ -4,15 +4,17 @@
 
   <div class="container">
     <BalancePage :total="total" />
-    <IncomePage :incometotal="+incometotal" :expensetotal="+expensetotal"/> // they are passing as string by adding the + sign before them make it Number
-    <TransactionPage :transactions="transactions"/>
-    <AddTransaction />
+    <IncomePage :incometotal="+incometotal" :expensetotal="+expensetotal"/> 
+     <!-- they are passing as string by adding the + sign before them make it Number -->
+    <TransactionPage :transactions="transactions" 
+    @transactionDeleted="HandleDeleted"/>
+    <AddTransaction @transactionsSubmitted="HandleTransactions"/>
   </div>
 
 </template>
 
 <script setup>
-
+import { useToast } from 'vue-toastification'
 import HeaderPage from './components/HeaderPage.vue'
 import BalancePage from './components/BalancePage.vue'
 import IncomePage from './components/IncomePage.vue'
@@ -21,6 +23,7 @@ import AddTransaction from './components/AddTransaction.vue'
 // to make something reative we need ref
 
 import { ref, computed } from 'vue'
+import { toastInjectionKey } from 'vue-toastification'
 
 const transactions = ref([
   { id: 1, text: "A", amount: 9000 },
@@ -35,19 +38,38 @@ const total = computed(() => {
   }, 0)
 })
 
-const income = transactions.value.filter((transactions) => transactions.amount > 0)
-const expense = transactions.value.filter((transactions) => transactions.amount < 0)
+const toast = useToast()
 
 const incometotal = computed(() => {
-  return income.reduce((acc, transactions) => {
+  return transactions.value.filter((transactions) => transactions.amount > 0).reduce((acc, transactions) => {
     return acc + transactions.amount
   }, 0)
 })
 
 const expensetotal = computed(() => {
-  return expense.reduce((acc, transactions) => {
+  return transactions.value.filter((transactions) => transactions.amount < 0).reduce((acc, transactions) => {
     return acc + transactions.amount
   }, 0)
 })
+
+const HandleTransactions = (trancdata) => {
+  transactions.value.push({
+    id : generateId(),
+    text : trancdata.text,
+    amount : trancdata.amount
+  })
+
+  toast.success("Transcation Added")
+}
+
+const generateId = () => {
+  return Math.floor(Math.random()*100000)
+}
+
+const HandleDeleted = (id) => {
+  transactions.value = transactions.value.filter((transactions) => transactions.id !== id)
+
+  toast.success("Successfully deleted")
+}
 
 </script>
