@@ -62,4 +62,4 @@ and this is also works for the components we don't need to give components to di
 to make the transactions reactive, which means whenever we change the values inside it we need to the see the change.
 to do that we need function called ref
 
-We can use the 
+We can use the vue-toastification package to get good alert

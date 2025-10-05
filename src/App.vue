@@ -22,15 +22,8 @@ import TransactionPage from './components/TransactionPage.vue'
 import AddTransaction from './components/AddTransaction.vue'
 // to make something reative we need ref
 
-import { ref, computed } from 'vue'
-import { toastInjectionKey } from 'vue-toastification'
-
-const transactions = ref([
-  { id: 1, text: "A", amount: 9000 },
-  { id: 2, text: "B", amount: -4000 },
-  { id: 3, text: "C", amount: 7000 },
-  { id: 4, text: "D", amount: -6000 },
-])
+import { ref, computed, onMounted } from 'vue'
+const transactions = ref([])
 
 const total = computed(() => {
   return transactions.value.reduce((acc, transactions) => { // to Add all value in transactions
@@ -46,6 +39,13 @@ const incometotal = computed(() => {
   }, 0)
 })
 
+onMounted(() =>{
+  const saved = JSON.parse(localStorage.getItem('transactions'))
+
+  if (saved){
+    transactions.value = saved
+  }
+})
 const expensetotal = computed(() => {
   return transactions.value.filter((transactions) => transactions.amount < 0).reduce((acc, transactions) => {
     return acc + transactions.amount
@@ -58,6 +58,7 @@ const HandleTransactions = (trancdata) => {
     text : trancdata.text,
     amount : trancdata.amount
   })
+  save()
 
   toast.success("Transcation Added")
 }
@@ -68,8 +69,14 @@ const generateId = () => {
 
 const HandleDeleted = (id) => {
   transactions.value = transactions.value.filter((transactions) => transactions.id !== id)
+  save()
 
   toast.success("Successfully deleted")
 }
+
+const save = () => {
+  localStorage.setItem('transactions', JSON.stringify(transactions.value))
+}
+
 
 </script>
