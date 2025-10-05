@@ -1,6 +1,6 @@
 <template>
   <h3>Add your Transaction here...</h3>
-  <form id="form">
+  <form id="form" @submit.prevent="onSubmit">
     <div class="form-control">
       <label for="text">Text</label>
       <input type="text" id="text" placeholder="Enter your text..." />
@@ -15,8 +15,10 @@
   </form>
 </template>
 
-<script>
-export default {
-  name : "AddTransaction"
+<script setup>
+
+const onSubmit = () => {
+  console.log("submit")
 }
+
 </script>

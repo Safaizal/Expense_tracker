@@ -1,6 +1,7 @@
 creating a vue project by npx create-vue@latest .
 where that . represent the current folder.
 after that deleting the unwanted files for this project.
+to run the vite we need to type npm run dev.
 
 creating the components seperatly for a page and importing those to app.vue since i am learning the vue, i am just getting the css from video
 after some time we can change

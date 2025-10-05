@@ -14,7 +14,7 @@ import { defineProps } from 'vue';
 
 const props = defineProps({
   transactions : {
-    tyoe : Array,
+    type : Array,
     required : true
   }
 })
